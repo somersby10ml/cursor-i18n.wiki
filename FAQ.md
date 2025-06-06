@@ -1,25 +1,179 @@
-```
-Q: 패치 후에도 Cursor가 한국어로 표시되지 않습니다
+# 🛠️ Cursor i18n FAQ - Troubleshooting Guide
 
-Cursor를 완전히 재시작했는지 확인
-패치가 성공적으로 적용되었는지 확인 (성공 메시지 확인)
+## 🚨 Common Issues
+
+### ❓ Cursor is not displaying in my language after applying the patch
+
+**Symptoms:** Cursor interface remains in English after running `cursor-i18n apply`
+
+**Solutions:**
+1. **Complete restart required** - Ensure Cursor is completely closed:
+   - Close all Cursor windows
+   - Check Task Manager for any remaining `Cursor.exe` processes
+   - End all Cursor-related processes if found
+   - Restart Cursor
+
+2. **Verify patch application:**
+   - Check console output for success messages
+   - Look for confirmation that translation files were applied
+   - Ensure no error messages appeared during patching
+
+3. **Language detection issues:**
+   ```bash
+   # Try manual language specification
+   cursor-i18n apply --lang ko-kr
+   
+   # Check supported languages
+   cursor-i18n list
+   ```
+
+---
+
+### 💥 Cursor won't start after applying the patch
+
+**Symptoms:** Cursor fails to launch or crashes immediately after patching
+
+**Solutions:**
+1. **Quick fix - Revert and reapply:**
+   ```bash
+   cursor-i18n revert && cursor-i18n apply
+   ```
+   Then restart Cursor completely.
+
+2. **If the issue persists:**
+   - Run revert command to restore original files:
+     ```bash
+     cursor-i18n revert
+     ```
+   - Check if Cursor starts normally after revert
+   - If manual backup restoration is needed, navigate to Cursor installation directory and restore `.backup` files
+
+3. **Clean reinstall approach:**
+   ```bash
+   # Ensure clean state
+   cursor-i18n revert
+   
+   # Clear any cached data (optional)
+   # Close Cursor completely
+   
+   # Reapply patch
+   cursor-i18n apply --lang [your-language]
+   ```
+
+---
+
+### 🔄 Patch stops working after Cursor update
+
+**Symptoms:** Language reverts to English after Cursor updates
+
+**Solution:**
+Cursor updates overwrite modified files. Simply reapply the patch:
+```bash
+cursor-i18n@latest apply
 ```
 
-```
-Q: 패치 후 Cursor가 시작되지 않습니다
+**Pro tip:** Bookmark this command for quick reapplication after updates!
 
-"bun run restore" 또는 `bunx github:somersby10ml/cursor-language-patch --restore` 실행
-여전히 문제가 있다면 백업 파일에서 수동 복원
+---
+
+### 🚫 Permission denied or access errors
+
+**Symptoms:** Error messages about file permissions or access denied
+
+**Solutions:**
+1. **Run as administrator:**
+   - Right-click Command Prompt/Terminal
+   - Select "Run as administrator"
+   - Try the command again
+
+2. **Check Cursor installation location:**
+   - Ensure Cursor is installed in a standard location
+   - Portable installations may require different handling
+
+---
+
+### 🌐 Language not fully translated
+
+**Symptoms:** Some parts of the interface remain in English
+
+**Explanation:**
+- Translation coverage may vary by language
+- Some dynamic content might not be translatable
+- New Cursor features may not be translated yet
+
+**Solutions:**
+- Check if you're using the latest version: `cursor-i18n@latest`
+- Report missing translations as GitHub issues
+- Consider contributing translations for your language
+
+---
+
+## 🆘 General Troubleshooting Steps
+
+When encountering any issue:
+
+### 1️⃣ **First Response**
+```bash
+# Always try reverting first
+cursor-i18n revert
+
+# Then reapply
+cursor-i18n apply
 ```
 
-```
-Q: 번역 파일을 찾을 수 없습니다
+### 2️⃣ **Check Console Output**
+- Look for error messages in the terminal
+- Note any file paths or permission errors
+- Check for network connectivity issues (if downloading latest version)
 
-lang/ko.ts 파일이 있는지 확인
-실행 중 오류 메시지를 확인
+### 3️⃣ **Verify Installation**
+```bash
+# Check if cursor-i18n is properly installed
+cursor-i18n --version
+
+# List available commands
+cursor-i18n --help
 ```
 
-기타 문제가 발생하면
-- 먼저 복원 옵션을 시도
-- 콘솔 출력에서 오류 메시지 확인
-- 상세한 정보와 함께 GitHub 이슈 등록
+### 4️⃣ **Report Issues**
+If problems persist, create a GitHub issue with:
+- **OS Version:** Windows 10/11 build number
+- **Cursor Version:** Help → About in Cursor
+- **Command Used:** Exact command that failed
+- **Error Output:** Full console output
+- **Steps to Reproduce:** What you were trying to do
+
+---
+
+## 💡 Pro Tips
+
+**🔧 Best Practices:**
+- Always close Cursor completely before applying/reverting patches
+- Run commands from an administrator terminal if you encounter permission issues
+- Keep a note of your preferred language code for quick reapplication
+
+**⚡ Quick Commands:**
+```bash
+# One-liner for Korean users
+cursor-i18n apply --lang ko-kr
+
+# Quick revert if something goes wrong
+cursor-i18n revert
+
+# Check what languages are available
+cursor-i18n list
+```
+
+**📋 Before Reporting Issues:**
+1. Try the general troubleshooting steps above
+2. Check if your issue matches existing GitHub issues
+3. Include system information and exact error messages
+
+---
+
+## 🔗 Need More Help?
+
+- 📖 **Documentation:** [[Main README](https://github.com/somersby10ml/cursor-i18n#readme)](https://github.com/somersby10ml/cursor-i18n#readme)
+- 💬 **Discussions:** [[GitHub Discussions](https://github.com/somersby10ml/cursor-i18n/discussions)](https://github.com/somersby10ml/cursor-i18n/discussions)
+- 🐛 **Bug Reports:** [[GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new)](https://github.com/somersby10ml/cursor-i18n/issues/new)
+- 🌟 **Feature Requests:** [[GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)
