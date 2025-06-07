@@ -94,7 +94,24 @@ cursor-i18n@latest apply
    - Portable installations may require different handling
 
 #### 🍎 **macOS:**
-1. **Grant Terminal accessibility permissions:**
+
+**🎯 FIRST TRY (Recommended & Safer):**
+1. **Open Cursor and use its built-in terminal:**
+   - Open Cursor application
+   - Open the integrated terminal (`View → Terminal` or `` Ctrl+` ``)
+   - Run the command directly in Cursor's terminal:
+   ```bash
+   # Use any package manager available
+   npx cursor-i18n@latest apply --lang [your-language]
+   # OR
+   bunx cursor-i18n@latest apply --lang [your-language]
+   # OR  
+   pnpx cursor-i18n@latest apply --lang [your-language]
+   ```
+2. **Restart Cursor completely** (close all windows and reopen)
+
+**🔧 IF CURSOR TERMINAL DOESN'T WORK:**
+1. **Grant external terminal accessibility permissions (TEMPORARILY):**
    - Open **System Settings** (or **System Preferences** on older macOS)
    - Navigate to **Privacy & Security** → **Accessibility**
    - Click the **🔒 lock icon** and enter your password
@@ -102,7 +119,16 @@ cursor-i18n@latest apply
    - **Enable the checkbox** next to your terminal
    - If your terminal isn't listed, click **"+"** to add it manually
 
-2. **Alternative permission fix:**
+2. **Run command and immediately secure:**
+   ```bash
+   # Run your cursor-i18n command
+   cursor-i18n apply --lang [your-language]
+   
+   # Then IMMEDIATELY disable accessibility permissions:
+   # System Settings → Privacy & Security → Accessibility → Disable your terminal
+   ```
+
+3. **Alternative permission fix:**
    ```bash
    # Try with sudo if accessibility permissions don't work
    sudo cursor-i18n apply --lang [your-language]
@@ -134,16 +160,35 @@ cursor-i18n@latest apply
 
 ## 🍎 macOS-Specific Issues
 
+### 🎯 **Smart Troubleshooting Workflow**
+
+**Step 1: Try Cursor's Built-in Terminal (SAFEST)**
+```bash
+# Open Cursor → View → Terminal (or Ctrl+`)
+# Then run:
+npx cursor-i18n@latest apply --lang ko-kr
+# OR
+bunx cursor-i18n@latest apply --lang ko-kr
+```
+**Then restart Cursor completely**
+
+**Step 2: External Terminal (Only if Step 1 fails)**
+
 ### 🔐 **Security & Privacy Roadblocks**
 
-**Problem:** macOS blocking terminal access to app bundles
+**Problem:** External terminal blocked by macOS when accessing app bundles
 
-**Solution:**
+**🛡️ SECURE Solution (Only if Cursor terminal failed):**
 1. **System Settings → Privacy & Security → Accessibility**
 2. **Unlock with your password** 🔓
-3. **Add your terminal** (Terminal.app, iTerm2, etc.)
+3. **Add your external terminal** (Terminal.app, iTerm2, etc.)
 4. **Enable the toggle** ✅
-5. **Restart your terminal** and try again
+5. **Run your cursor-i18n command**
+6. **🚨 IMMEDIATELY disable the toggle** after completion
+7. **Lock settings** 🔒
+
+**⚠️ Why disable after use?**
+Accessibility permissions grant broad system access that could be exploited if your terminal is compromised. Only enable when needed!
 
 ### 📁 **App Bundle Permissions**
 
@@ -227,7 +272,7 @@ If problems persist, create a GitHub issue with:
 **🔧 Best Practices:**
 - Always close Cursor completely before applying/reverting patches
 - **Windows:** Run commands from an administrator terminal if you encounter permission issues
-- **macOS:** Ensure your terminal has Accessibility permissions before troubleshooting
+- **macOS:** Try Cursor's built-in terminal first, only use external terminal with temporary Accessibility permissions if needed
 - Keep a note of your preferred language code for quick reapplication
 
 **⚡ Quick Commands:**
@@ -241,7 +286,10 @@ cursor-i18n revert
 # Check what languages are available
 cursor-i18n list
 
-# macOS: Force permissions and apply
+# macOS: Try in Cursor terminal first (safest)
+npx cursor-i18n@latest apply --lang ko-kr
+
+# macOS: External terminal with sudo (if needed)
 sudo cursor-i18n apply --lang ko-kr
 ```
 
@@ -256,12 +304,12 @@ sudo cursor-i18n apply --lang ko-kr
 
 ## 🔗 Need More Help?
 
-- 📖 **Documentation:** [[Main README](https://github.com/somersby10ml/cursor-i18n#readme)](https://github.com/somersby10ml/cursor-i18n#readme)
-- 💬 **Discussions:** [[GitHub Discussions](https://github.com/somersby10ml/cursor-i18n/discussions)](https://github.com/somersby10ml/cursor-i18n/discussions)
-- 🐛 **Bug Reports:** [[GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new)](https://github.com/somersby10ml/cursor-i18n/issues/new)
-- 🌟 **Feature Requests:** [[GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)
+- 📖 **Documentation:** [Main README](https://github.com/somersby10ml/cursor-i18n#readme)
+- 💬 **Discussions:** [GitHub Discussions](https://github.com/somersby10ml/cursor-i18n/discussions)
+- 🐛 **Bug Reports:** [GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new)
+- 🌟 **Feature Requests:** [GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)
 
 ---
 
 **🎯 TL;DR for macOS Users:**
-Having permission issues? Go to **System Settings → Privacy & Security → Accessibility** and enable your terminal. That fixes 90% of macOS problems! 🚀
+**First:** Try `npx cursor-i18n@latest apply` in Cursor's built-in terminal, then restart Cursor. **If that fails:** Use external terminal with temporary Accessibility permissions, then **immediately disable** for security! 🔒🚀
