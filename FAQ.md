@@ -9,7 +9,8 @@
 **Solutions:**
 1. **Complete restart required** - Ensure Cursor is completely closed:
    - Close all Cursor windows
-   - Check Task Manager for any remaining `Cursor.exe` processes
+   - **Windows:** Check Task Manager for any remaining `Cursor.exe` processes
+   - **macOS:** Check Activity Monitor for Cursor processes or use `pkill -f Cursor`
    - End all Cursor-related processes if found
    - Restart Cursor
 
@@ -81,6 +82,8 @@ cursor-i18n@latest apply
 **Symptoms:** Error messages about file permissions or access denied
 
 **Solutions:**
+
+#### 🪟 **Windows:**
 1. **Run as administrator:**
    - Right-click Command Prompt/Terminal
    - Select "Run as administrator"
@@ -89,6 +92,27 @@ cursor-i18n@latest apply
 2. **Check Cursor installation location:**
    - Ensure Cursor is installed in a standard location
    - Portable installations may require different handling
+
+#### 🍎 **macOS:**
+1. **Grant Terminal accessibility permissions:**
+   - Open **System Settings** (or **System Preferences** on older macOS)
+   - Navigate to **Privacy & Security** → **Accessibility**
+   - Click the **🔒 lock icon** and enter your password
+   - Find your terminal app (Terminal, iTerm2, etc.) in the list
+   - **Enable the checkbox** next to your terminal
+   - If your terminal isn't listed, click **"+"** to add it manually
+
+2. **Alternative permission fix:**
+   ```bash
+   # Try with sudo if accessibility permissions don't work
+   sudo cursor-i18n apply --lang [your-language]
+   ```
+
+3. **Check file permissions:**
+   ```bash
+   # Verify you have write access to Cursor directory
+   ls -la /Applications/Cursor.app/Contents/Resources/
+   ```
 
 ---
 
@@ -105,6 +129,47 @@ cursor-i18n@latest apply
 - Check if you're using the latest version: `cursor-i18n@latest`
 - Report missing translations as GitHub issues
 - Consider contributing translations for your language
+
+---
+
+## 🍎 macOS-Specific Issues
+
+### 🔐 **Security & Privacy Roadblocks**
+
+**Problem:** macOS blocking terminal access to app bundles
+
+**Solution:**
+1. **System Settings → Privacy & Security → Accessibility**
+2. **Unlock with your password** 🔓
+3. **Add your terminal** (Terminal.app, iTerm2, etc.)
+4. **Enable the toggle** ✅
+5. **Restart your terminal** and try again
+
+### 📁 **App Bundle Permissions**
+
+**Problem:** Cannot modify files inside `/Applications/Cursor.app/`
+
+**Quick fixes:**
+```bash
+# Option 1: Use sudo (temporary fix)
+sudo cursor-i18n apply
+
+# Option 2: Change ownership (permanent fix)
+sudo chown -R $(whoami) /Applications/Cursor.app/Contents/Resources/app/
+
+# Option 3: Run from terminal with full disk access
+# System Settings → Privacy & Security → Full Disk Access → Add Terminal
+```
+
+### 🛡️ **Gatekeeper Issues**
+
+**Problem:** macOS blocking execution due to security policies
+
+**Solution:**
+```bash
+# Remove quarantine attribute if needed
+xattr -dr com.apple.quarantine /Applications/Cursor.app
+```
 
 ---
 
@@ -135,10 +200,22 @@ cursor-i18n --version
 cursor-i18n --help
 ```
 
-### 4️⃣ **Report Issues**
+### 4️⃣ **Platform-Specific Checks**
+
+#### **Windows:**
+- Check Windows Defender/antivirus isn't blocking file modifications
+- Verify Cursor installation directory permissions
+
+#### **macOS:**
+- Confirm terminal has necessary permissions (Accessibility + Full Disk Access)
+- Check Console.app for any system-level errors
+- Verify Cursor.app isn't in quarantine
+
+### 5️⃣ **Report Issues**
 If problems persist, create a GitHub issue with:
-- **OS Version:** Windows 10/11 build number
+- **OS Version:** Windows 10/11 build number or macOS version (e.g., macOS 14.0 Sonoma)
 - **Cursor Version:** Help → About in Cursor
+- **Terminal Used:** Command Prompt, PowerShell, Terminal.app, iTerm2, etc.
 - **Command Used:** Exact command that failed
 - **Error Output:** Full console output
 - **Steps to Reproduce:** What you were trying to do
@@ -149,7 +226,8 @@ If problems persist, create a GitHub issue with:
 
 **🔧 Best Practices:**
 - Always close Cursor completely before applying/reverting patches
-- Run commands from an administrator terminal if you encounter permission issues
+- **Windows:** Run commands from an administrator terminal if you encounter permission issues
+- **macOS:** Ensure your terminal has Accessibility permissions before troubleshooting
 - Keep a note of your preferred language code for quick reapplication
 
 **⚡ Quick Commands:**
@@ -162,12 +240,17 @@ cursor-i18n revert
 
 # Check what languages are available
 cursor-i18n list
+
+# macOS: Force permissions and apply
+sudo cursor-i18n apply --lang ko-kr
 ```
 
 **📋 Before Reporting Issues:**
 1. Try the general troubleshooting steps above
-2. Check if your issue matches existing GitHub issues
-3. Include system information and exact error messages
+2. Check platform-specific solutions (Windows/macOS)
+3. Verify your terminal has the necessary permissions
+4. Check if your issue matches existing GitHub issues
+5. Include system information and exact error messages
 
 ---
 
@@ -177,3 +260,8 @@ cursor-i18n list
 - 💬 **Discussions:** [[GitHub Discussions](https://github.com/somersby10ml/cursor-i18n/discussions)](https://github.com/somersby10ml/cursor-i18n/discussions)
 - 🐛 **Bug Reports:** [[GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new)](https://github.com/somersby10ml/cursor-i18n/issues/new)
 - 🌟 **Feature Requests:** [[GitHub Issues](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)](https://github.com/somersby10ml/cursor-i18n/issues/new?template=feature_request.md)
+
+---
+
+**🎯 TL;DR for macOS Users:**
+Having permission issues? Go to **System Settings → Privacy & Security → Accessibility** and enable your terminal. That fixes 90% of macOS problems! 🚀
